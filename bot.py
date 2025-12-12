@@ -13,10 +13,10 @@ bot = commands.Bot(command_prefix = "/", intents = intents)
 async def on_ready():
     print(f"目前登入身份 --> {bot.user}")
 
-@bot.command()
+@bot.command(aliases=["早","安早","早安呀","早安哪"])
 # 輸入/早安呼叫指令
 async def 早安(ctx):
     # 回覆呼嗯...人家還想睡覺...
     await ctx.send("呼嗯...人家還想睡覺...")
 
-bot.run("你的token")
+bot.run("token")
