@@ -9,11 +9,11 @@ from itertools import cycle
 # intents是要求機器人的權限
 intents = discord.Intents.all()
 # command_prefix是前綴符號，可以自由選擇($, #, &...)
-bot = commands.Bot(command_prefix = ".", intents = intents)
+bot = commands.Bot(command_prefix = "/", intents = intents)
 
 bot_statuses = cycle(["在睡覺...", "摸魚中，主人別一直派工作", "嗚嗚嗚摸魚被主人抓到", "試圖假裝認真工作..."])
 
-@tasks.loop(seconds=5)
+@tasks.loop(seconds=10)
 async def change_bot_status():
     await bot.change_presence(activity=discord.Game(next(bot_statuses)))
 
@@ -31,6 +31,7 @@ async def on_ready():
 @bot.tree.command(name="hello", description="Says hello back to the person who ran the command.")
 async def hello(interaction: discord.Interaction):
     await interaction.response.send_message(f"{interaction.user.mention} Hello there!")
+
 @bot.command(aliases=["早","安早","早安呀","早安哪"])
 # 輸入/早安呼叫指令
 async def 早安(ctx):
