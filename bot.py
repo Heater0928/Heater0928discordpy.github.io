@@ -8,10 +8,10 @@ from itertools import cycle
 
 # intents是要求機器人的權限
 intents = discord.Intents.all()
-# command_prefix是前綴符號，可以自由選擇($, #, &...)
+# command_prefix是前綴符號,可以自由選擇($, #, &...)
 bot = commands.Bot(command_prefix = "/", intents = intents)
 
-bot_statuses = cycle(["在睡覺...", "摸魚中，主人別一直派工作", "嗚嗚嗚摸魚被主人抓到", "試圖假裝認真工作..."])
+bot_statuses = cycle(["在睡覺...", "摸魚中,主人別一直派工作", "嗚嗚嗚摸魚被主人抓到", "試圖假裝認真工作..."])
 
 @tasks.loop(seconds=10)
 async def change_bot_status():
@@ -20,6 +20,8 @@ async def change_bot_status():
 @bot.event
 # 當機器人完成啟動
 async def on_ready():
+    await bot.tree.sync()
+    print("Slash commands synced")
     print(f"目前登入身份 --> {bot.user}")
     change_bot_status.start()
     try:
