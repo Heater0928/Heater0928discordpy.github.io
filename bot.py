@@ -22,7 +22,15 @@ async def change_bot_status():
 async def on_ready():
     print(f"目前登入身份 --> {bot.user}")
     change_bot_status.start()
+    try:
+        synced_commands = await bot.tree.sync()
+        print(f"Synced {len(synced_commands)} commands.")
+    except Exception as e:
+        print("An error with syncing application commands has occurred: ", e)
 
+@bot.tree.command(name="hello", description="Says hello back to the person who ran the command.")
+async def hello(interaction: discord.Interaction):
+    await interaction.response.send_message(f"{interaction.user.mention} Hello there!")
 @bot.command(aliases=["早","安早","早安呀","早安哪"])
 # 輸入/早安呼叫指令
 async def 早安(ctx):
