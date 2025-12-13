@@ -1,20 +1,27 @@
 # 導入Discord.py模組
 import discord
 # 導入commands指令模組
-from discord.ext import commands
-
+from discord.ext import commands, tasks
 import os
 import asyncio
+from itertools import cycle
 
 # intents是要求機器人的權限
 intents = discord.Intents.all()
 # command_prefix是前綴符號，可以自由選擇($, #, &...)
 bot = commands.Bot(command_prefix = ".", intents = intents)
 
+bot_statuses = cycle(["在睡覺...", "摸魚中，主人別一直派工作", "嗚嗚嗚摸魚被主人抓到", "試圖假裝認真工作..."])
+
+@tasks.loop(seconds=5)
+async def change_bot_status():
+    await bot.change_presence(activity=discord.Game(next(bot_statuses)))
+
 @bot.event
 # 當機器人完成啟動
 async def on_ready():
     print(f"目前登入身份 --> {bot.user}")
+    change_bot_status.start()
 
 @bot.command(aliases=["早","安早","早安呀","早安哪"])
 # 輸入/早安呼叫指令
