@@ -22,10 +22,17 @@ async def 早安(ctx):
     # 回覆呼嗯...人家還想睡覺...
     await ctx.send("呼嗯...人家還想睡覺...")
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+COGS_DIR = os.path.join(BASE_DIR, "cogs")
+
 async def Load():
-    for filename in os.listdir("./cogs"):
+    if not os.path.isdir(COGS_DIR):
+        raise FileNotFoundError(f"找不到 cogs 資料夾：{COGS_DIR}")
+
+    for filename in os.listdir(COGS_DIR):
         if filename.endswith(".py"):
             await bot.load_extension(f"cogs.{filename[:-3]}")
+
 
 async def main():
     async with bot:
